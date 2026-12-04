@@ -12,15 +12,24 @@ The game links libraries that Nintendo, Metrowerks and others wrote, and one REL
 | `libs/runtime/` | Metrowerks PowerPC EABI runtime (`__mem`, `__va_arg`, `runtime.c`, ...) | Decompiled in this project (2026) | This repository's MIT licence |
 | `libs/trk/` | Metrowerks Target Resident Kernel, the debugger stub linked into the game | Decompiled in this project (2026) | This repository's MIT licence |
 
+### Code that follows other decompilations
+
+Some library code that the game's linker stripped or that has only one natural form follows the public-domain (CC0) decompilations of other GameCube games built with the same libraries: [Pikmin 2](https://github.com/projectPiki/pikmin2), [Twilight Princess](https://github.com/zeldaret/tp), [Mario Kart: Double Dash!!](https://github.com/doldecomp/mkdd), [SpongeBob: Battle for Bikini Bottom](https://github.com/bfbbdecomp/bfbb) and [Animal Crossing](https://github.com/ACreTeam/ac-decomp).
+
+- **MSL** (`libs/msl/`): the opaque `__mem_pool` and `__init_pool_obj`, `Block_link` and `__unlink` of `alloc.c` and the function order of `GCN_mem_alloc.c`; `toupper` and the ctype mask names (the masks each `is*` function tests follow the C standard's definitions); `strtoul`, `strtol`, `atoi`, `abort`, `fprintf`, `snprintf`, `strrchr`, `__exit`, `__msl_strnicmp`, `vsscanf`, `srand`, `__init_critical_regions`, `__init_uart_console`, `__convert_to_newlines` / `__convert_from_newlines`; `utf8_to_unicode` and `wctomb` and the source order of `mbstring.c` and `scanf.c`.
+- **Runtime** (`libs/runtime/`): `__cvt_sll_dbl` and `__cvt_ull_dbl` (Pikmin 2).
+- **TRK** (`libs/trk/`): `TRKSuppAccessFile`, `TRKRequestSend` and `HandleOpenFileSupportRequest` (`support.c`), `TRK__write_aram` (`dolphin_trk.c`) and `TRK_fill_mem` (`mem_TRK.c`) from Pikmin 2 and Animal Crossing; the `DS_*` / `DSREPLY_*` constant names those projects share; the buffers and counters of `dolphin_trk_glue.c` (`gWriteBuf`, `gReadBuf`, ...) and its `WriteUARTFlush`, `WriteUART1` and `TRKReadUARTPoll`; `TRKTargetCPUType`, `TRKTargetCPUMinorType`, `TRKTargetFlushCache`, `TRKStandardACK`, `__read_file`, `__write_file`, `__close_file`, `CBGetBytesAvailableForWrite` and `TRKDoUnsupported`.
+- **Dolphin SDK** (`libs/dolsdk2004/`): the declaration order of the small-data statics of `OS.c` and `DebuggerDriver.c` (Pikmin 2, Battle for Bikini Bottom).
+
 The assembly in these folders is code that the original libraries shipped as assembly (for example paired-single math, cache and context routines, the TRK exception vectors). It is reproduced as assembly on purpose.
 
 `src/sdk/` holds SDK demo-library code (`DEMOInit.c`, `DEMOPad.c`) and helpers that the game compiled as part of its own source; they are covered by the repository licence like the rest of `src/`.
 
 ## SGI GLU tessellator in `rels/tst/`
 
-The developer test REL `tst.rel` (European release only) contains a copy of the GLU polygon tessellator (libtess, by Eric Veach) from the OpenGL Sample Implementation by Silicon Graphics, Inc. Its reconstruction is in `rels/tst/src/glu/` with headers in `rels/tst/include/glu/`.
+The developer test REL `tst.rel` (European release and the Japanese store demo) contains a copy of the GLU polygon tessellator (libtess, by Eric Veach) from the OpenGL Sample Implementation by Silicon Graphics, Inc. Its reconstruction is in `rels/tst/src/glu/` with headers in `rels/tst/include/glu/`.
 
-It is under the SGI Free Software License B, version 2.0. Five of the eleven source files (`priorityq.c`, `priorityq-heap.c`, `render.c`, `sweep.c`, `tess.c`) carry the full notice at the top; `geom.c`, `mesh.c` and `tessmono.c` name the licence in their header; `dict.c`, `memalloc.c`, `normal.c` and the headers do not repeat it. These files cannot gain lines at the top without changing the build (the tessellator's assertions record source line numbers), so the notice for all of them is reproduced here:
+It is under the SGI Free Software License B, version 2.0. All eleven source files carry the full notice at the top; the headers do not repeat it. The source files cannot gain or lose lines without changing the build (the tessellator's assertions record source line numbers). The notice:
 
 ```
 SGI FREE SOFTWARE LICENSE B (Version 2.0, Sept. 18, 2008)

@@ -36,7 +36,7 @@ Every area of the world is one REL, `rels/<code>/`, with maps named `<code>_NN` 
 | `tik` | Rogueport Sewers | | *chika*, underground |
 | `tou` | Glitzville and the Glitz Pit | 3 | *tōgijō*, arena |
 | `tou2` | Glitz Pit arena (`tou_03`, the fights) | 3 | |
-| `tst` | developer test REL: test maps and test battles | | PAL and the Japanese demo only |
+| `tst` | developer test REL: test maps, test battles and the GLU tessellator | | PAL and the Japanese demo only |
 | `usu` | Twilight Town | 4 | *usugurai*, dim |
 | `win` | Boggly Woods | 2 | |
 | `yuu` | Pianta Parlor games | | *yūgijō*, amusement hall |

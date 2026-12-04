@@ -84,7 +84,7 @@ Outputs, per version in its own folder (`build/G8MJ01/`, `build/G8ME01/`, `build
 
 Each REL is linked into a partially linked module (`build/<version>/<area>/<area>.plf`), and `dtk rel make` turns all of them into RELs at once. One REL needs a step in between: the Japanese demo's `tst.rel` references `tst_nakayama_init_evt`, which that version does not define, and the original linker left the reference as 0 with no relocation, which `dtk rel make` cannot produce from an undefined symbol. For that REL, the linker writes `tst.linked.plf`, and `tools/drop_relocations.py` copies it to `tst.plf` without the relocations against the symbols in `config/G8MJ01_DEMO/unresolved_symbols.txt`. `configure.py` sets this up through `config.rel_dropped_relocations`; no other version or REL uses it.
 
-Every unit of every version links from C. While a new version is being added, `configure.py` can build some of its units from the original code instead: they are listed in `config/<version>/not_linked.txt` (`<rel>/<path>` for REL units, `<path>` for main executable units) and leave the list once they link from C and the hashes hold. The two September demos keep the file, empty.
+Every unit of every version links from C, except the two TRK files `targsupp.s` and `__exception.s`, which were assembly in the original too. RELs are linked without stripping unreferenced code and data (`config.rel_strip_partial = False` in `configure.py`), since the original RELs keep it. The two September demos still have a `config/<version>/not_linked.txt` from when they were being added; nothing reads it now.
 
 ### Switching versions and building all seven
 

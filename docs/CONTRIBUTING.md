@@ -63,7 +63,7 @@ When code differs between versions (see [VERSIONS.md](VERSIONS.md)):
 - **Keep it small.** Wrap only the statements, members or values that differ, not a whole function, unless most of it differs. For a single value, use `VERSION_PICK(jp, us)` from `include/version.h`; for frame counts and easing that the US code scales by the frame rate, use `FPS_FRAMES(n)` and `FPS_EASE(n)`.
 - **Structs.** A member that exists only in some versions sits inside the `#if` in the struct itself, so every field access stays correct for every version. Put the version's offset in the member's comment when it helps (`// 0x2CC (US 0x2D0)`).
 - **Say why.** Start the block with a short comment when the difference is not obvious (`// PAL: per-language title texture`).
-- **Units and data.** A unit that exists only in some versions is listed once as `Matching` in `configure.py`; its address ranges and symbols go in the `config/<version>/splits.txt` and `symbols.txt` of each version that has it, and the splits alone decide which versions build it.
+- **Units and data.** A unit that exists only in some versions is listed once in `configure.py` (`MatchingFor`, see [VERSIONS.md](VERSIONS.md#which-units-build-for-which-version)); its address ranges and symbols go in the `config/<version>/splits.txt` and `symbols.txt` of each version that has it, and the splits alone decide which versions build it.
 - **Check all seven builds.**
 
 ## Commit messages

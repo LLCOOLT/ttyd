@@ -49,13 +49,13 @@ Most game logic is written as scripts: arrays of 32-bit words that a small inter
 - `src/manager/evtmgr.c`: the scheduler. `evtEntry` starts a script, `evtmgrMain` runs every active script each frame by priority, with child and sibling scripts, pause/resume by type and per-script speed.
 - `src/manager/evtmgr_cmd.c`: the interpreter (`evtmgrCmd`), one function per opcode, plus `evtGetValue`/`evtSetValue` for the variable spaces.
 - **User functions** are C functions a script calls (defined with `USER_FUNC(name)` in C, called with `CALL(name, ...)` in a script). The shared library is `src/event/evt_*.c` (NPCs, camera, messages, Mario, party, map, items, sound, shops, ...); battle scripts use `src/battle/battle_event_cmd.c` (`btlevtcmd_*`); each REL adds its own.
-- `USER_FUNC(name)` expands to `s32 name(EventEntry* event, BOOL isFirstCall)`: `event->args` holds the script arguments (read them with `evtGetValue`), and `isFirstCall` is TRUE on the first call for this command. The return value tells the interpreter what to do next: `EVT_RETURN_DONE` goes on to the next command in the same frame, `EVT_RETURN_BLOCK` stops for this frame and calls the function again next frame (a wait), `EVT_RETURN_YIELD` goes on to the next command next frame, `EVT_RETURN_REPEAT` runs the same command again at once, and `EVT_RETURN_FINISH` ends the script.
+- `USER_FUNC(name)` expands to `s32 name(EventEntry* event, BOOL isFirstCall)`: `event->args` holds the script arguments (read them with `evtGetValue`), and `isFirstCall` is TRUE on the first call for this command. The return value tells the interpreter what to do next: `EVT_RETURN_DONE` goes on to the next command in the same frame, `EVT_RETURN_BLOCK` stops for this frame and calls the function again next frame (a wait), `EVT_RETURN_YIELD` goes on to the next command next frame, `EVT_RETURN_REPEAT` runs the same command again at once, and `EVT_RETURN_FINISH` ends the script. The comment above a `btlevtcmd_*` function lists its arguments in order: an entry written as a pointer (`s32* battleId`) is read with `evtGetValue`, a plain one (`s32 flags`) is used as the raw word, often a variable the function writes with `evtSetValue`. Other files do not always follow this.
 - Story progress and flags: `src/driver/swdrv.c` (the `GSW`/`GSWF`/`LSW`/`LSWF` saved words and flags), `src/event.c` (the story-event table).
 
 ## Reading the code
 
 - **Finding a function.** `config/<version>/symbols.txt` lists every symbol with its address, and `config/<version>/splits.txt` says which source file owns each address range; REL symbols are under `config/<version>/<rel>/`. The JP config (`G8MJ01`) is the reference; the others follow it.
-- **Section markers.** A comment such as `//.sbss` or `//.data` before a group of variables says which section they go to in the original object. Definitions are ordered to reproduce the original layout, so a variable can sit far from the code that uses it; do not move one without a four-version build.
+- **Section markers.** A comment such as `//.sbss` or `//.data` before a group of variables says which section they go to in the original object. Definitions are ordered to reproduce the original layout, so a variable can sit far from the code that uses it; do not move one without building every version.
 - **Version blocks.** `#if VERSION ...` (`include/version.h`) selects code per build; see [VERSIONS.md](VERSIONS.md) for what differs between the releases.
 - **Fakes and bugs.** A `// FAKE:` comment marks C written in an unnatural way to reproduce the original bytes ([FAKES.md](FAKES.md)); a `// BUG:` comment marks a bug of the original game that the code keeps ([KNOWN_GAME_BUGS.md](KNOWN_GAME_BUGS.md)).
 
@@ -116,7 +116,7 @@ Each driver owns one kind of object, with `...Init`, `...Main` (per frame) and u
 
 ## Memory
 
-`src/memory.c` sets up the heaps at boot (`memInit`): the default heap, an effect heap, a battle heap, and the **smart heap** (`smartAlloc`), which holds textures and loaded files and is compacted by `smartGarbage`. The map heap (`_mapAlloc`, inside the `gp->mapAlloc` block) holds the current area's REL and map data. `__memAlloc(heap, size)` is the general allocator.
+`src/memory.c` sets up the heaps at boot (`memInit`): the default heap, an effect heap, a battle heap, and the **smart heap** (`smartAlloc`), which holds textures and loaded files and is compacted by `smartGarbage`. The map heap (`_mapAlloc`, inside the `gp->mapAlloc` block) holds the current area's REL and map data. `__memAlloc(heap, size)` is the general allocator. Battle memory (`BattleAlloc`, `src/battle/battle.c`) comes from the battle heap in JP and the early demos, and from a 0x64000-byte area of the map heap in US and later (`battleMapAlloc`).
 
 ## Sound
 

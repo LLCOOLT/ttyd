@@ -49,7 +49,7 @@ One row per commit window, at most 3 per day. Figures come from an objdiff-cli r
 
 ³ The US release was decompiled starting from the finished Japanese decomp and reached 100% in one step. The Japanese figures stayed at 100%; on 2026-10-23 one data word was briefly mis-typed and then fixed.
 
-⁴ The European release is built from the US code line plus its own changes (see [VERSIONS.md](VERSIONS.md)), including the developer test REL `tst.rel` that only this release ships; it reached 100% in one step.
+⁴ The European release is built from the US code line plus its own changes (see [VERSIONS.md](VERSIONS.md)), including the developer test REL `tst.rel`, which no other retail release ships (the Japanese store demo has it too); it reached 100% in one step.
 
 ⁵ Until every demo unit matched, the ones that did not were built from the original code, so the demo build was byte-identical throughout. Its data figure is objdiff's name-paired measure; the linked data bytes are identical. The unit total differs between the two rows because the list of demo units changed in between.
 

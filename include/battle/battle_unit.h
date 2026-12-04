@@ -606,7 +606,7 @@ typedef struct BattleUnitKindPart {
     Vec hitBaseOffset;                             // 0x18, -> BattleUnitPart.hitBaseOffset
     Vec hitCursorBaseOffset;                       // 0x24, -> BattleUnitPart.hitCursorBaseOffset
     s16 shadowSize;                                // 0x30, -> BattleWorkUnitPart.shadowSize
-    s16 hitHeight;                                 // 0x32, -> BattleWorkUnitPart.hitHeight, never read
+    s16 hitHeight;                                 // 0x32, -> BattleWorkUnitPart.hitHeight
     s16 baseAlpha;                                 // 0x34, alpha each frame, before Invisible and the part colour
     BattleUnitDefense* defense;                    // 0x38, -> BattleUnitPart.defense
     BattleUnitDefenseAttr* defenseAttr;            // 0x3C, -> BattleUnitPart.defenseAttr
@@ -753,7 +753,7 @@ typedef struct BattleWorkUnitPart {
     Vec hitCursorOffset;                                   // 0x194, added to hitCursorBaseOffset for the target cursor
     s16 hitOffsetX;                                        // 0x1A0, target-cursor X offset (btl_hitoffsetx)
     s16 shadowSize;                                        // 0x1A2, from kind part 0x30; scales shadowEntry
-    s16 hitHeight;                                         // 0x1A4, copied from BattleUnitKindPart.hitHeight, never read
+    s16 hitHeight;                                         // 0x1A4, copied from BattleUnitKindPart.hitHeight, read by the UFO drop hit check (battle_ufo.c)
     u16 gravityTimer;                                      // 0x1A6, frame counter for the gravity bob offset
     u16 floatTimer;                                        // 0x1A8, frame counter for the floating offset
     PartsAttribute_Flags attributes;                       // 0x1AC, PartsAttribute_Flags
